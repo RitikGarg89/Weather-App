@@ -14,7 +14,6 @@ function App() {
     );
     const data = await res.json();
     const { main, name, weather, wind, cod } = data;
-    console.log(cod);
     setWeatherData({ main, name, weather, wind, cod });
   }
 
