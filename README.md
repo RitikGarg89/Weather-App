@@ -1,16 +1,31 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal, clean, and responsive React weather application built with Vite and TailwindCSS. It fetches real-time weather information from the OpenWeatherMap API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Real-Time Weather Data**: Displays current temperature, min/max temperature, "feels like" temperature, weather description, humidity, and wind speed.
+- **Celsius Support**: All temperatures are retrieved and displayed in Celsius.
+- **Metric Conversions**: Wind speed is converted from meters per second to kilometers per hour (km/h).
+- **Search Functionality**: Allows searching weather by city name.
+- **Error Handling**: Gracefully handles invalid city searches by displaying a clear error screen.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+Make sure you have [Node.js](https://nodejs.org/) installed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Open the displayed local URL (e.g., `http://localhost:5173/`) in your browser.

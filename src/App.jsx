@@ -1,18 +1,21 @@
 import SearchBox from './components/SearchBox.jsx'
 import WeatherDashboard from './components/WeatherDashboard.jsx'
+import ErrorBoard from './components/ErrorBoard.jsx';
 import { useState, useEffect } from 'react'
 
 function App() {
 
   const [city, setCity] = useState("delhi");
+  const [weatherData, setWeatherData] = useState({});
 
   async function getWeather() {
     const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=9180181749333438a5029fd5984536fd`
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=9180181749333438a5029fd5984536fd&units=metric`
     );
     const data = await res.json();
-    const { main, name, weather, wind } = data;
-    console.log(main, name, weather, wind);
+    const { main, name, weather, wind, cod } = data;
+    console.log(cod);
+    setWeatherData({ main, name, weather, wind, cod });
   }
 
   useEffect(() => {
@@ -22,7 +25,7 @@ function App() {
   return (
     <div className="bg-white text-black max-w-screen h-screen flex flex-col items-center mt-16 gap-24">
       <SearchBox setCity={setCity} />
-      <WeatherDashboard />
+      {weatherData?.cod === '404' || weatherData?.cod === 404 ? <ErrorBoard /> : <WeatherDashboard weatherData={weatherData} />}
     </div>
   )
 }
