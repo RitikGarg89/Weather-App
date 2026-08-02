@@ -10,7 +10,7 @@ function App() {
 
   async function getWeather() {
     const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=9180181749333438a5029fd5984536fd&units=metric`
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=metric`
     );
     const data = await res.json();
     const { main, name, weather, wind, cod } = data;
