@@ -22,7 +22,7 @@ function App() {
   }, [city]);
 
   return (
-    <div className="bg-white text-black max-w-screen h-screen flex flex-col items-center mt-16 gap-24">
+    <div className="bg-white text-black max-w-screen h-screen flex flex-col items-center pt-16 gap-24">
       <SearchBox setCity={setCity} />
       {weatherData?.cod === '404' || weatherData?.cod === 404 ? <ErrorBoard /> : <WeatherDashboard weatherData={weatherData} />}
     </div>
